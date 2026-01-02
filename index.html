@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- VERY IMPORTANT FOR PHONE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>New Year Surprise 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("your_background.jpg") center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .box {
+      background: rgba(0, 0, 0, 0.55);
+      padding: 20px;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 20px;
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ff4d6d;
+      color: white;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      background: #ff1e56;
+      transform: scale(1.05);
+    }
+
+    .small-btn {
+      width: 45%;
+      margin: 5px;
+    }
+
+    .rating {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .heart {
+      font-size: 80px;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box" id="app"></div>
+
+<script>
+  const app = document.getElementById("app");
+
+  function show(html) {
+    app.innerHTML = html;
+  }
+
+  // STEP 1
+  function menu1() {
+    show(`
+      <h2>Would you like to continue dating me in 2026 ✨💫</h2>
+      <button onclick="menu2()">Yes 💖</button>
+      <button onclick="sure()">No 💔</button>
+    `);
+  }
+
+  function sure() {
+    show(`
+      <h2>Are you sure? 💔</h2>
+      <button onclick="joke()">No 😅</button>
+      <button onclick="menu2()">Yes</button>
+    `);
+  }
+
+  function joke() {
+    show(`
+      <h2>Enough of jokes sweetheart 💫😏❤️<br>You can't stay without me</h2>
+      <button onclick="menu2()">Next ➡️</button>
+    `);
+  }
+
+  // STEP 2
+  function menu2() {
+    show(`
+      <h2>Wanna know what I feel about you ❤️💫?</h2>
+      <p>
+        From the moment you came into my life, everything felt brighter.
+        You’re my smile, my peace, my chaos and my calm.
+        I don’t promise perfection, but I promise honesty,
+        loyalty and a heart that beats only for you 💖
+      </p>
+      <button onclick="menu3()">Next ➡️</button>
+    `);
+  }
+
+  // STEP 3
+  function menu3() {
+    let buttons = "";
+    for (let i = 1; i <= 10; i++) {
+      buttons += `<button class="small-btn" onclick="rate(${i})">${i}</button>`;
+    }
+
+    show(`
+      <h2>Rate my love from 1–10 💕</h2>
+      <div class="rating">${buttons}</div>
+    `);
+  }
+
+  function rate(n) {
+    if (n === 1) show(`<h2>Liar 😂</h2><button onclick="menu3()">Back</button>`);
+    else if (n === 2) show(`<h2>Aee Jhuti Shail 😜</h2><button onclick="menu3()">Back</button>`);
+    else if (n === 3) show(`<h2>Come on 🥲</h2><button onclick="menu3()">Back</button>`);
+    else if (n < 10) show(`<h2>Come on go for 10 😑✨</h2><button onclick="menu3()">Back</button>`);
+    else show(`
+      <div class="heart">❤️</div>
+      <h2>I love you endlessly 💫💖</h2>
+      <button onclick="menu4()">Next ➡️</button>
+    `);
+  }
+
+  // STEP 4
+  function menu4() {
+    show(`
+      <h2>
+        Would you like to see the world with me 🌍✨
+        and give this gentleman the chance
+        to put his surname after your name? ❤️
+      </h2>
+      <button onclick="yes()">YES 💍</button>
+      <button onclick="no()">No 😂</button>
+    `);
+  }
+
+  function no() {
+    show(`<h2>Ladki ki na mein hi haan hai 😂✨<br>I love you so much Shailu ❤️</h2>`);
+  }
+
+  function yes() {
+    show(`<h2>I love you so so so much yaar ❤️✨<br>Thank you sooo much!!</h2>`);
+  }
+
+  // START
+  menu1();
+</script>
+
+</body>
+</html>
